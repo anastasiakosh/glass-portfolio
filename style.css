@@ -1,0 +1,345 @@
+:root {
+  --bg-color: #050505;
+  --card-bg: #0f0f0f;
+  --border-color: #222222;
+  --border-hover: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent-color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 100px; 
+}
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- НАВІГАЦІЯ --- */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  box-sizing: border-box;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.brand-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+/* --- КОНТЕНТ --- */
+.content-stream.centralized {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.full-screen-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  scroll-snap-align: center; 
+  box-sizing: border-box;
+  padding-top: 100px; 
+}
+
+.section-padding {
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+.section-heading h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+/* --- КАРТКИ (Solid UI/UX Style) --- */
+/* Класс glass-card сохранен, но логика стекла удалена */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 3rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.glass-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+}
+
+.glass-card h2, .glass-card h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  background: #141414;
+}
+
+.highlight-card {
+  background: #111111;
+}
+
+.label {
+  font-family: monospace;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 50%;
+}
+
+/* --- СІТКИ --- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px; 
+  background: var(--border-color); 
+  border: 1px solid var(--border-color);
+}
+
+.span-2 { grid-column: span 2; }
+.span-1 { grid-column: span 1; }
+
+/* --- КАУСЕЛЬ --- */
+.showcase-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 1rem 4rem;
+  width: 100%;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-card {
+  min-width: 400px;
+  scroll-snap-align: center;
+}
+
+.large-card {
+  min-width: 500px;
+}
+
+.case-meta {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+/* --- ПОСИЛАННЯ --- */
+.project-link {
+  margin-top: auto;
+  padding-top: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-top: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.project-link span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.glass-card:hover .project-link {
+  border-color: var(--text-secondary);
+}
+
+.project-link:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* --- INFRASTRUCTURE ТЕКСТ --- */
+.editorial-deep-dive {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  width: 100%;
+}
+
+.massive-typography {
+  font-size: clamp(3rem, 10vw, 10rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bg-color);
+  -webkit-text-stroke: 1px var(--border-color);
+  letter-spacing: -2px;
+  line-height: 0.85;
+  margin: 0;
+  transition: -webkit-text-stroke 0.3s ease, color 0.3s ease;
+}
+
+.massive-typography:hover {
+  -webkit-text-stroke: 1px var(--text-primary);
+  color: var(--card-bg);
+}
+
+.clean-font {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+}
+
+.support-item h4 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.support-item p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 90%;
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 900px) {
+  .top-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+  }
+  
+  .nav-links {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .full-screen-section {
+    min-height: auto;
+    padding-top: 150px; 
+    padding-bottom: 50px;
+    scroll-snap-align: start;
+  }
+
+  .section-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .bento-grid, .support-grid { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .span-2, .span-1 { 
+    grid-column: span 1; 
+  }
+}
