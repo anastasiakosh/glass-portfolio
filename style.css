@@ -1,0 +1,319 @@
+:root {
+  --bg-color: #0d0d0d;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f0f0f0;
+  --text-secondary: #888;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 100px; 
+}
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- ВЕРХНЯ НАВІГАЦІЯ (HEADER) --- */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  box-sizing: border-box;
+  background: rgba(13, 13, 13, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.metallic-glow {
+  font-size: 2.5rem;
+  margin: 0;
+  color: #888;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.05);
+  transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+.metallic-glow:hover {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.4), 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* --- ГОЛОВНИЙ КОНТЕНТ ТА СЕКЦІЇ --- */
+.content-stream.centralized {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* FIX: Кожна секція = 1 екран */
+.full-screen-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  scroll-snap-align: center; 
+  box-sizing: border-box;
+  padding-top: 80px; 
+}
+
+.section-padding {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* --- КАРТКИ GLASSMORPHISM --- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.glass-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+}
+
+.glass-card h2, .glass-card h3 {
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.light-accent {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.label {
+  font-family: monospace;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+/* --- СІТКИ --- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.span-2 { grid-column: span 2; }
+.span-1 { grid-column: span 1; }
+
+/* --- КАУСЕЛЬ --- */
+.showcase-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 1rem 2rem;
+  width: 100%;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-card {
+  min-width: 320px;
+  scroll-snap-align: center;
+}
+
+.large-card {
+  min-width: 450px;
+}
+
+.case-meta {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+/* --- ПОСИЛАННЯ GITHUB --- */
+.project-link {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: inline-block;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.project-link span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  margin-left: 4px;
+}
+
+.project-link:hover {
+  color: #fff;
+}
+
+.project-link:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* --- INFRASTRUCTURE (EDITORIAL TEXT) --- */
+.editorial-deep-dive {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+.massive-typography.light-stroke {
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+  paint-order: stroke fill; 
+  letter-spacing: -2px;
+  line-height: 0.9;
+  margin: 0;
+  transition: all 0.5s ease;
+}
+
+.massive-typography:hover {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 1);
+  transform: translateX(10px);
+}
+
+.clean-font {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-style: normal;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.support-item h4 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.support-item p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 900px) {
+  .top-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+  }
+  
+  .header-brand {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .nav-links {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .full-screen-section {
+    min-height: auto;
+    padding-top: 150px; 
+    padding-bottom: 50px;
+    scroll-snap-align: start;
+  }
+
+  .bento-grid, .support-grid { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .span-2, .span-1 { 
+    grid-column: span 1; 
+  }
+  
+  .massive-typography.light-stroke { 
+    -webkit-text-stroke: 0.5px var(--text-secondary); 
+  }
+}
